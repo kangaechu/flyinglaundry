@@ -7,7 +7,7 @@ workflows:
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-go@v7.1.0'
         - 'aws-actions/configure-aws-credentials@v6.3.2'
-        - 'fujiwara/lambroll@v1.6.1'
+        - 'fujiwara/lambroll@v1.6.0'
     '.github/workflows/lint.yaml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-go@v7.1.0'
@@ -33,9 +33,9 @@ dependencies:
         commit: 'sha1-dc15517bef6b1d2dbba9c6871a971c61ecfbc08e'
         owner_id: 57468012
         repo_id: 220391287
-    'fujiwara/lambroll@v1.6.1':
-        ref: 'v1.6.1'
-        commit: 'sha1-dc19bec9dd162b5d9eba760048d2a0bcb56caa87'
+    'fujiwara/lambroll@v1.6.0':
+        ref: 'v1.6.0'
+        commit: 'sha1-b3411d4e50eb524faddea65ddee82e2eb983a4e4'
         owner_id: 67804
         repo_id: 217447668
     'golangci/golangci-lint-action@v9.3.0':
