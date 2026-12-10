@@ -23,9 +23,14 @@ jobs:
           mkdir dist
           # yamllint disable-line rule:line-length
           CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -ldflags="-s -w" -trimpath -v -o dist/bootstrap main.go
-      - uses: fujiwara/lambroll@v1.6.1
+      # Pinned to v1.6.0: v1.6.1 waits for the published version to become
+      # Active via lambda:GetFunctionConfiguration on the versioned ARN
+      # (function:flyinglaundry:N), which the flyinglaundry-lambda-deploy role
+      # does not allow. Grant that permission on function:flyinglaundry:* before
+      # bumping to v1.6.1+.
+      - uses: fujiwara/lambroll@v1.6.0
         with:
-          version: v1.6.1
+          version: v1.6.0
       - name: Configure AWS credentials from Test account
         uses: aws-actions/configure-aws-credentials@v6.3.2
         with:
