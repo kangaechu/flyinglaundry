@@ -13,9 +13,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4.4.0
+      - uses: actions/checkout@v7.0.1
       - name: Set up Go
-        uses: actions/setup-go@v5.6.0
+        uses: actions/setup-go@v7.1.0
         with:
           go-version-file: '.go-version'
       - name: Build
@@ -23,11 +23,11 @@ jobs:
           mkdir dist
           # yamllint disable-line rule:line-length
           CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -ldflags="-s -w" -trimpath -v -o dist/bootstrap main.go
-      - uses: fujiwara/lambroll@v1
+      - uses: fujiwara/lambroll@v1.6.1
         with:
-          version: v1.0.6
+          version: v1.6.1
       - name: Configure AWS credentials from Test account
-        uses: aws-actions/configure-aws-credentials@v4.3.1
+        uses: aws-actions/configure-aws-credentials@v6.3.2
         with:
           role-to-assume: arn:aws:iam::291147976989:role/flyinglaundry-lambda-deploy
           aws-region: ap-northeast-1
